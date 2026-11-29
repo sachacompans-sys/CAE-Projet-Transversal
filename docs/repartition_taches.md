@@ -14,8 +14,8 @@ Principe : chacun a un périmètre principal, mais **les deux relisent et savent
 | Import des CSV + journal des erreurs | Matys | Sacha |
 | `sql/02_verifications.sql` | Sacha | Matys |
 | Index + `EXPLAIN ANALYZE` avant/après | Matys | Sacha |
-| Requêtes Q1–8, Q16–20, Q25–27 | Matys | Sacha |
-| Requêtes Q9–15, Q21–24, Q28–31 | Sacha | Matys |
+| Requêtes Q1–8, Q16–18, Q25 | Matys | Sacha |
+| Requêtes Q9–15, Q21, Q24 | Sacha | Matys |
 | Docker Compose, `.env.example`, rôle applicatif | Sacha | Matys |
 | API FastAPI | Sacha | Matys |
 | Front (page HTML + JS) | Matys | Sacha |

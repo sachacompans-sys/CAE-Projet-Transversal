@@ -95,8 +95,8 @@ Principe : chaque livrable a un responsable et un relecteur, pour que chacun pui
 | `01_schema.sql`, import et journal d'import | Matys | Sacha |
 | `02_verifications.sql` | Sacha | Matys |
 | Index + `EXPLAIN ANALYZE` | Matys | Sacha |
-| Requêtes Q1–8, Q16–20, Q25–27 | Matys | Sacha |
-| Requêtes Q9–15, Q21–24, Q28–31 | Sacha | Matys |
+| Requêtes Q1–8, Q16–18, Q25 | Matys | Sacha |
+| Requêtes Q9–15, Q21, Q24 | Sacha | Matys |
 | Docker Compose, `.env.example`, rôle applicatif | Sacha | Matys |
 | API FastAPI | Sacha | Matys |
 | Page web | Matys | Sacha |
