@@ -59,7 +59,7 @@ FROM sessions_recharge
 GROUP BY statut
 ORDER BY nb_sessions DESC;
 
-- Vérification sur les paiements (Accepté / Refusé / En attente)
+-- Vérification sur les paiements (Accepté / Refusé / En attente)
 
 SELECT statut, COUNT(*) AS nb_paiements, SUM(montant_eur) AS total_eur
 FROM paiements

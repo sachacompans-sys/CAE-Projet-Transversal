@@ -1,4 +1,4 @@
-Résultats de sql/03_requetes.sql — exécuté le 2026-11-23 14:44 sur la base urbanwatt
+Résultats de sql/03_requetes.sql — exécuté le 2026-11-29 17:50 sur la base urbanwatt
 
 ======================================================================
 -- Q1 : Clients ayant fait au moins une session dans la station ST-LIL, sans doublon
@@ -311,32 +311,6 @@ Lignes : 599
 
 
 ======================================================================
--- Q19 : Clients ayant au moins une session terminée dans chacune des stations du réseau (division relationnelle)
-Lignes : 0
- id_client | nom | prenom 
------------+-----+--------
-(0 rows)
-
-
-======================================================================
--- Q20 : Classement des clients selon l'énergie consommée : client, nombre de sessions, énergie et rang
-Lignes : 10521
- id_client |   nom    | prenom  | nb_sessions | energie_totale_kwh | rang 
------------+----------+---------+-------------+--------------------+------
-     11639 | Fontaine | Emma    |         122 |            2865.03 |    1
-     14832 | Henry    | Hugo    |         105 |            2578.26 |    2
-     14119 | Lopez    | Noah    |         110 |            2440.57 |    3
-      8544 | Bernard  | Noah    |          96 |            2340.23 |    4
-      3597 | Bernard  | Yanis   |         106 |            2326.28 |    5
-     13461 | Dubois   | Raphaël |         101 |            2315.04 |    6
-      6047 | Faure    | Antoine |          91 |            2306.87 |    7
-      6306 | Garnier  | Émilie  |          99 |            2291.57 |    8
-      4933 | Garnier  | Thomas  |         119 |            2234.70 |    9
-      3856 | Girard   | Adam    |          85 |            2125.97 |   10
-(10 rows)
-
-
-======================================================================
 -- Q21 : Clients ayant subi au moins deux sessions interrompues, avec le nombre total d'interruptions
 Lignes : 5340
  id_client |   nom   | prenom  | nb_interruptions 
@@ -352,33 +326,6 @@ Lignes : 5340
       8570 | André   | Amine   |               11
      10225 | Laurent | Noah    |               11
 (10 rows)
-
-
-======================================================================
--- Q22 : Chiffre d'affaires encaissé par station, à partir des seuls paiements acceptés, par ordre décroissant
-Lignes : 120
- code_station |     nom_station      | chiffre_affaires_eur 
---------------+----------------------+----------------------
- ST-REN-007   | Rennes Est 7         |             24118.72
- ST-MON       | Montpellier Antigone |             24027.56
- ST-REI-003   | Reims Ouest 3        |             23916.57
- ST-BOR-002   | Bordeaux Est 2       |             23786.30
- ST-BRE-004   | Brest Sud 4          |             23432.04
- ST-LYO       | Lyon Part-Dieu       |             23330.30
- ST-LIL       | Lille République     |             23128.97
- ST-REN-004   | Rennes Parc 4        |             23111.18
- ST-NAN       | Nantes Centre        |             22853.38
- ST-NAN-002   | Nantes Est 2         |             22778.24
-(10 rows)
-
-
-======================================================================
--- Q23 : Vrai/faux : le véhicule ESSAI-0007 a-t-il déjà terminé une session dans la station ST-BOR ?
-Lignes : 1
- essai_0007_a_termine_a_st_bor 
--------------------------------
- t
-(1 row)
 
 
 ======================================================================
@@ -405,99 +352,4 @@ Lignes : 0
  code_borne | nom_station | etat 
 ------------+-------------+------
 (0 rows)
-
-
-======================================================================
--- Q26 : Pour chaque véhicule, la ou les sessions terminées dont l'énergie délivrée est la plus élevée
-Lignes : 18017
- immatriculation | id_session |    debut_session    | energie_kwh 
------------------+------------+---------------------+-------------
- ESSAI-0000065   |      79561 | 2026-04-03 13:05:00 |       56.72
- ESSAI-0000066   |     236302 | 2026-08-21 11:15:00 |       40.51
- ESSAI-0000067   |      28821 | 2026-11-10 14:20:00 |       54.32
- ESSAI-0000068   |     187245 | 2026-07-08 11:25:00 |       33.12
- ESSAI-0000069   |      98781 | 2026-05-15 06:20:00 |       48.50
- ESSAI-0000070   |      19688 | 2026-09-17 08:50:00 |       43.32
- ESSAI-0000071   |     107324 | 2026-06-15 20:55:00 |       56.61
- ESSAI-0000072   |     159682 | 2026-07-10 11:10:00 |       38.35
- ESSAI-0000073   |      99932 | 2026-06-10 05:25:00 |       53.24
- ESSAI-0000074   |     206261 | 2026-07-18 10:30:00 |       44.80
-(10 rows)
-
-
-======================================================================
--- Q27 : Pour chaque station, nombre de bornes, puissance totale installée et énergie moyenne par session terminée, sans double comptage
-Lignes : 120
- code_station |       nom_station       | nb_bornes | puissance_totale_kw | energie_moyenne_kwh 
---------------+-------------------------+-----------+---------------------+---------------------
- ST-AMI-001   | Amiens Hôtel de Ville 1 |         5 |              436.00 |               22.77
- ST-AMI-002   | Amiens Rives 2          |         5 |              472.00 |               24.57
- ST-AMI-003   | Amiens Est 3            |         5 |              236.00 |               22.95
- ST-AMI-004   | Amiens Est 4            |         5 |              572.00 |               23.98
- ST-AMI-005   | Amiens Nord 5           |         5 |              721.00 |               20.15
- ST-AMI-006   | Amiens Ouest 6          |         5 |              468.00 |               23.07
- ST-AMI-007   | Amiens Rives 7          |         5 |              850.00 |               25.33
- ST-ANG-001   | Angers Marché 1         |         5 |              668.00 |               23.75
- ST-ANG-002   | Angers Campus 2         |         5 |              444.00 |               24.93
- ST-ANG-003   | Angers Gare 3           |         5 |              454.00 |               23.54
-(10 rows)
-
-
-======================================================================
--- Q28 : Techniciens avec le nombre d'interventions terminées et la durée totale passée, y compris ceux sans intervention terminée
-Lignes : 120
- id_technicien |    nom    | prenom  | nb_interventions_terminees |   duree_totale    
----------------+-----------+---------+----------------------------+-------------------
-            82 | Faure     | Raphaël |                         51 | 74 days 523:23:00
-           104 | Vincent   | Manon   |                         46 | 66 days 599:21:00
-            69 | Michel    | Arthur  |                         41 | 64 days 494:29:00
-            70 | Dupont    | Ilyes   |                         39 | 63 days 377:43:00
-            56 | Faure     | Camille |                         41 | 56 days 466:06:00
-             9 | Robert    | Nina    |                         44 | 53 days 527:37:00
-            57 | Chevalier | Nina    |                         41 | 52 days 521:05:00
-            36 | Leroy     | Nina    |                         39 | 55 days 441:00:00
-            48 | Marchand  | Inès    |                         37 | 51 days 497:59:00
-            92 | Laurent   | Emma    |                         40 | 50 days 503:27:00
-(10 rows)
-
-
-======================================================================
--- Q29 : Le ou les jours ayant enregistré le plus grand nombre de sessions terminées sur tout le réseau
-Lignes : 2
-    jour    | nb_sessions 
-------------+-------------
- 2026-08-07 |        1081
- 2026-09-20 |        1081
-(2 rows)
-
-
-======================================================================
--- Q30 : Les cinq bornes avec le plus de sessions interrompues, leur nombre total de sessions et leur taux d'interruption
-Lignes : 5
-  code_borne  |        nom_station        | nb_interrompues | nb_sessions | taux_interruption_pct 
---------------+---------------------------+-----------------+-------------+-----------------------
- BR-LIL-00312 | Lille Est 2               |              69 |         568 |                  12.1
- BR-NIC-00292 | Nice Ouest 5              |              67 |         552 |                  12.1
- BR-CLF-00520 | Clermont-Ferrand Campus 2 |              66 |         535 |                  12.3
- BR-CLF-00323 | Clermont-Ferrand Marché 1 |              64 |         569 |                  11.2
- BR-PER-00202 | Perpignan Marché 3        |              63 |         542 |                  11.6
-(5 rows)
-
-
-======================================================================
--- Q31 : Pour chaque véhicule, sessions terminées dont l'énergie dépasse celle de sa session terminée précédente
-Lignes : 99463
- immatriculation |   debut_precedent   | energie_precedente |    debut_session    | energie_kwh 
------------------+---------------------+--------------------+---------------------+-------------
- ESSAI-0000065   | 2026-04-11 12:55:00 |              23.56 | 2026-04-21 10:50:00 |       24.59
- ESSAI-0000065   | 2026-04-21 10:50:00 |              24.59 | 2026-04-24 18:50:00 |       45.82
- ESSAI-0000065   | 2026-05-09 19:05:00 |              21.63 | 2026-06-01 20:40:00 |       54.89
- ESSAI-0000065   | 2026-07-10 12:25:00 |              25.55 | 2026-08-14 18:00:00 |       56.00
- ESSAI-0000065   | 2026-08-20 14:20:00 |              15.05 | 2026-08-21 16:00:00 |       42.72
- ESSAI-0000065   | 2026-09-03 07:00:00 |              16.85 | 2026-09-09 05:30:00 |       31.57
- ESSAI-0000065   | 2026-09-09 05:30:00 |              31.57 | 2026-10-04 18:55:00 |       51.43
- ESSAI-0000065   | 2026-10-28 17:30:00 |              17.48 | 2026-11-05 11:20:00 |       40.21
- ESSAI-0000065   | 2026-11-06 18:35:00 |              17.46 | 2026-11-08 19:05:00 |       40.83
- ESSAI-0000066   | 2026-04-22 16:45:00 |              18.67 | 2026-06-14 16:20:00 |       27.19
-(10 rows)
 

@@ -12,10 +12,10 @@ UrbanWatt exploite un réseau de stations de recharge pour véhicules électriqu
 **Service exploitation**
 | # | Besoin | Réponse dans le projet |
 |---|---|---|
-| B1 | Consulter l'activité du réseau | Portail web (stations puis bornes), requêtes Q11, Q13, Q27, Q29 |
+| B1 | Consulter l'activité du réseau | Portail web (stations puis bornes), requêtes Q11, Q13 |
 | B2 | Identifier rapidement les incidents | Requêtes Q7, Q8, Q18, Q25 |
-| B3 | Afficher des bilans d'utilisation | Requêtes Q20, Q22, Q27, Q30 |
-| B4 | Retrouver les recharges d'un véhicule | Requêtes Q3, Q16, Q26, Q31 (+ index sur `sessions_recharge.id_vehicule`) |
+| B3 | Afficher des bilans d'utilisation | Requêtes Q11, Q13, Q15, Q24 |
+| B4 | Retrouver les recharges d'un véhicule | Requêtes Q3, Q6, Q16 (+ index sur `sessions_recharge.id_vehicule`) |
 
 **Équipe informatique**
 | # | Besoin | Réponse dans le projet |
@@ -46,7 +46,7 @@ Chaque règle est traduite par une contrainte nommée de `sql/01_schema.sql` (le
 
 **Paiements**
 - RG11 — Un paiement concerne une seule session ; son statut est `accepte`, `refuse` ou `en_attente` ; son mode est `carte`, `application` ou `abonnement`. [`fk_paiements_sessions_recharge`, types `statut_paiement` et `moyen_paiement`]
-- RG12 — Seuls les paiements `accepte` comptent dans le chiffre d'affaires ; refusés et en attente en sont exclus. [appliquée dans les requêtes, ex. Q22, Q24]
+- RG12 — Seuls les paiements `accepte` comptent dans le chiffre d'affaires ; refusés et en attente en sont exclus. [appliquée dans les requêtes, ex. Q24]
 - RG13 — Un montant n'est jamais négatif. [`ck_paiements_montant_eur`]
 
 **Incidents et interventions**

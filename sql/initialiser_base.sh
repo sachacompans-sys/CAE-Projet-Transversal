@@ -21,7 +21,7 @@ if grep -qE "ERREUR|ÉCART" <<< "$verifications"; then
   echo "02_verifications.sql   ÉCHEC :"; echo "$verifications"; exit 1
 fi
 echo "02_verifications.sql   OK (aucun ÉCART ni ERREUR)"
-lancer -f /sql/03_requetes.sql > /dev/null;          echo "03_requetes.sql        OK (31 requêtes)"
+lancer -f /sql/03_requetes.sql > /dev/null;          echo "03_requetes.sql        OK"
 lancer -f /sql/04_index.sql > /dev/null 2>&1;        echo "04_index.sql           OK"
 lancer -v mdp_app="$APP_DB_PASSWORD" -f /sql/05_role_applicatif.sql
 echo "05_role_applicatif.sql OK"

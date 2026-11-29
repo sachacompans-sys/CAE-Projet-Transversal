@@ -2,7 +2,7 @@
 
 Base de données et mini-portail d'une plateforme fictive de recharge de véhicules électriques. UrbanWatt remplace ses tableaux manuels par une base **PostgreSQL 16** centralisée : 120 stations, 600 bornes, 15 000 clients, 18 000 véhicules, 250 000 sessions de recharge, 217 300 paiements, 5 000 incidents et 4 162 interventions.
 
-Le prototype comprend la base (schéma, import, contrôles), 31 requêtes d'analyse, des index mesurés, une API FastAPI avec sa page web, une procédure de sauvegarde/restauration testée, et un rapport de tests.
+Le prototype comprend la base (schéma, import, contrôles), 21 requêtes d'analyse (Q1–15 obligatoires, 5 parmi Q16–24, Q25 en approfondissement), des index mesurés, une API FastAPI avec sa page web, une procédure de sauvegarde/restauration testée, et un rapport de tests.
 
 ## Membres
 - **Matys**

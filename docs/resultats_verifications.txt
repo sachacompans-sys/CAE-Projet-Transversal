@@ -1,39 +1,41 @@
-Sortie de sql/02_verifications.sql — exécuté le 2026-11-23 14:48 sur la base urbanwatt
+Sortie de sql/02_verifications.sql — exécuté le 2026-11-29 17:50 sur la base urbanwatt
 
-    table_name     | nb_attendu | nb_reel | controle 
--------------------+------------+---------+----------
- bornes            |        600 |     600 | OK
- clients           |      15000 |   15000 | OK
- incidents         |       5000 |    5000 | OK
- interventions     |       4162 |    4162 | OK
- paiements         |     217300 |  217300 | OK
- sessions_recharge |     250000 |  250000 | OK
- stations          |        120 |     120 | OK
- techniciens       |        120 |     120 | OK
- vehicules         |      18000 |   18000 | OK
+    table_name     | nb_lignes 
+-------------------+-----------
+ stations          |       120
+ techniciens       |       120
+ bornes            |       600
+ interventions     |      4162
+ incidents         |      5000
+ clients           |     15000
+ vehicules         |     18000
+ paiements         |    217300
+ sessions_recharge |    250000
 (9 rows)
 
-           reference            | nb_orphelins | controle 
---------------------------------+--------------+----------
- bornes -> stations             |            0 | OK
- interventions -> techniciens   |            0 | OK
- incidents -> bornes            |            0 | OK
- interventions -> incidents     |            0 | OK
- vehicules -> clients           |            0 | OK
- sessions_recharge -> bornes    |            0 | OK
- sessions_recharge -> vehicules |            0 | OK
- paiements -> sessions_recharge |            0 | OK
+           controle            | anomalies 
+-------------------------------+-----------
+ bornes sans station           |         0
+ interventions sans technicien |         0
+ incidents sans borne          |         0
+ interventions sans incident   |         0
+ vehicules sans client         |         0
+ sessions sans borne           |         0
+ sessions sans vehicule        |         0
+ paiements sans session        |         0
 (8 rows)
 
-   statut    | nb_sessions 
--------------+-------------
- terminee    |      217300
- interrompue |       20241
- annulee     |       12459
+   statut    | nb_sessions | nb_avec_date_fin | nb_avec_energie 
+-------------+-------------+------------------+-----------------
+ terminee    |      217300 |           217300 |          217300
+ interrompue |       20241 |            20241 |           20241
+ annulee     |       12459 |                0 |               0
 (3 rows)
 
- nb_statuts_presents | controle 
----------------------+----------
-                   3 | OK
-(1 row)
+   statut   | nb_paiements | total_eur  
+------------+--------------+------------
+ accepte    |       200956 | 2259921.91
+ refuse     |         9820 |  111111.99
+ en_attente |         6524 |   72669.51
+(3 rows)
 
